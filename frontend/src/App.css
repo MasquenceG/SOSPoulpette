@@ -94,3 +94,35 @@ body {
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
 }
+
+.back-button:disabled {
+  opacity: 0.7;
+  cursor: default;
+}
+
+.heart-rain {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 10;
+}
+
+.heart-rain-item {
+  position: absolute;
+  top: -10vh;
+  animation-name: heart-fall;
+  animation-timing-function: ease-in;
+  animation-fill-mode: forwards;
+}
+
+@keyframes heart-fall {
+  from {
+    transform: translateY(0) rotate(0deg);
+    opacity: 1;
+  }
+  to {
+    transform: translateY(110vh) rotate(25deg);
+    opacity: 0.8;
+  }
+}

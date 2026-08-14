@@ -31,7 +31,11 @@ function PoulpettePage() {
       ) : (
         <p className="poulpette-empty">Aucune photo pour l'instant.</p>
       )}
-      <button type="button" className="back-button" onClick={() => navigate('/')}>
+      <button
+        type="button"
+        className="back-button"
+        onClick={() => navigate('/', { state: { showHeartRain: true } })}
+      >
         {backText}
       </button>
     </main>
