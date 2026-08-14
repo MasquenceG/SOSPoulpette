@@ -5,7 +5,7 @@
 param location string = resourceGroup().location
 
 @description('Name of the Static Web App')
-param staticWebAppName string = 'stapp-sos-poulpette'
+param staticWebAppName string = 'swa-sos-poulpette'
 
 @description('SKU for the Static Web App: Free or Standard (Standard needed for custom auth / higher API limits / staging slots)')
 @allowed([

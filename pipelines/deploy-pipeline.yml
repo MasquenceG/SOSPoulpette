@@ -18,7 +18,7 @@ pool:
 variables:
   serviceConnection: 'rg-minisites'
   resourceGroup: 'rg-minisites'
-  staticWebAppName: 'stapp-sos-poulpette'
+  staticWebAppName: 'swa-sos-poulpette'
 
 stages:
   - stage: BuildAndDeploy

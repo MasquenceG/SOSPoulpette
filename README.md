@@ -6,7 +6,7 @@ Site mobile très simple : fond bleu clair avec un bouton rouge rond "SOS POULPE
 
 - **Frontend**: React + TypeScript, built with Vite (`frontend/`)
 - **Backend**: None — static frontend only, photos embarquées comme assets buildés
-- **Hosting**: Azure Static Web Apps (`stapp-sos-poulpette`)
+- **Hosting**: Azure Static Web Apps (`swa-sos-poulpette`)
 - **Infra as code**: Bicep (`infra/main.bicep`)
 - **CI/CD**: Azure DevOps pipelines (`pipelines/`), deploying via le service connection `rg-minisites`
 

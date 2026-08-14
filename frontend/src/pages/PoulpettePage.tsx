@@ -8,14 +8,21 @@ const photoModules = import.meta.glob('../assets/photos/*.{png,jpg,jpeg,webp}', 
 
 const photos = Object.values(photoModules)
 
+const backTexts = ['ça va mieux', '🦉❤️🦔', 'Uiii poulpette', '🦔🦉❤️🐙']
+
 function pickRandomPhoto(): string | null {
   if (photos.length === 0) return null
   return photos[Math.floor(Math.random() * photos.length)]
 }
 
+function pickRandomBackText(): string {
+  return backTexts[Math.floor(Math.random() * backTexts.length)]
+}
+
 function PoulpettePage() {
   const navigate = useNavigate()
   const photo = useMemo(pickRandomPhoto, [])
+  const backText = useMemo(pickRandomBackText, [])
 
   return (
     <main className="poulpette">
@@ -25,7 +32,7 @@ function PoulpettePage() {
         <p className="poulpette-empty">Aucune photo pour l'instant.</p>
       )}
       <button type="button" className="back-button" onClick={() => navigate('/')}>
-        Retour
+        {backText}
       </button>
     </main>
   )
