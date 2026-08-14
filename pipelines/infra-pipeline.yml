@@ -17,7 +17,7 @@ pool:
 variables:
   serviceConnection: 'rg-minisites'
   resourceGroup: 'rg-minisites'
-  location: 'francecentral'
+  location: 'westeurope'
   bicepFile: '$(System.DefaultWorkingDirectory)/infra/main.bicep'
   parametersFile: '$(System.DefaultWorkingDirectory)/infra/main.parameters.json'
 

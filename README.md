@@ -37,7 +37,7 @@ npm run dev
 
 ## Infrastructure
 
-Les ressources sont définies dans `infra/main.bicep` et déployées via `pipelines/infra-pipeline.yml`, ciblant le resource group `rg-minisites` en `francecentral`, via le service connection Azure DevOps `rg-minisites`.
+Les ressources sont définies dans `infra/main.bicep` et déployées via `pipelines/infra-pipeline.yml`, ciblant le resource group `rg-minisites` en `westeurope`, via le service connection Azure DevOps `rg-minisites`.
 
 Lance d'abord le pipeline infra (ou après toute modification sous `infra/`) avant le pipeline de déploiement — ce dernier suppose que la Static Web App existe déjà.
 
