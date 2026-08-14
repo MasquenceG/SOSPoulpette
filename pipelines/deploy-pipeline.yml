@@ -38,26 +38,20 @@ stages:
             displayName: 'Install and build frontend'
             workingDirectory: 'frontend'
 
+          - task: AzureCLI@2
+            displayName: 'Fetch Static Web App deployment token'
+            inputs:
+              azureSubscription: '$(serviceConnection)'
+              scriptType: 'bash'
+              scriptLocation: 'inlineScript'
+              inlineScript: |
+                token=$(az staticwebapp secrets list --name "$(staticWebAppName)" --resource-group "$(resourceGroup)" --query "properties.apiKey" -o tsv)
+                echo "##vso[task.setvariable variable=deploymentToken;issecret=true]$token"
+
           - task: AzureStaticWebApp@0
             displayName: 'Deploy to Azure Static Web Apps'
             inputs:
               app_location: 'frontend'
               output_location: 'dist'
               skip_api_build: true
-              azure_static_web_apps_api_token: '$(deployment_token)'
-            env:
-              deployment_token: $(AZURE_STATIC_WEB_APPS_API_TOKEN)
-
-      # Alternative deploy step using the service connection + az cli instead of a deployment token,
-      # kept here for reference if AZURE_STATIC_WEB_APPS_API_TOKEN secret is not configured yet:
-      # - task: AzureCLI@2
-      #   displayName: 'Deploy via az staticwebapp'
-      #   inputs:
-      #     azureSubscription: '$(serviceConnection)'
-      #     scriptType: 'bash'
-      #     scriptLocation: 'inlineScript'
-      #     inlineScript: |
-      #       az staticwebapp environment set \
-      #         --name "$(staticWebAppName)" \
-      #         --resource-group "$(resourceGroup)" \
-      #         --environment-name default
+              azure_static_web_apps_api_token: '$(deploymentToken)'
