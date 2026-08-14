@@ -14,12 +14,6 @@ param staticWebAppName string = 'swa-sos-poulpette'
 ])
 param staticWebAppSku string = 'Free'
 
-@description('Repository URL (informational — the pipeline deploys via token/CLI, not GitHub Actions integration)')
-param repositoryUrl string = ''
-
-@description('Branch tracked by the Static Web App resource metadata')
-param branch string = 'master'
-
 resource staticWebApp 'Microsoft.Web/staticSites@2023-12-01' = {
   name: staticWebAppName
   location: location
@@ -28,8 +22,6 @@ resource staticWebApp 'Microsoft.Web/staticSites@2023-12-01' = {
     tier: staticWebAppSku
   }
   properties: {
-    repositoryUrl: repositoryUrl
-    branch: branch
     buildProperties: {
       appLocation: 'frontend'
       outputLocation: 'dist'
