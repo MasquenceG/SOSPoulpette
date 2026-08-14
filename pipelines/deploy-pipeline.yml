@@ -1,0 +1,63 @@
+# Deploy pipeline for SOS Poulpette
+# Builds the React+TS frontend and deploys it to the Azure Static Web App
+# provisioned by infra-pipeline.yml, using the "rg-minisites" service connection.
+# Assumes the infra pipeline has already run at least once.
+
+trigger:
+  branches:
+    include:
+      - master
+  paths:
+    include:
+      - frontend/**
+      - pipelines/deploy-pipeline.yml
+
+pool:
+  vmImage: 'ubuntu-latest'
+
+variables:
+  serviceConnection: 'rg-minisites'
+  resourceGroup: 'rg-minisites'
+  staticWebAppName: 'stapp-sos-poulpette'
+
+stages:
+  - stage: BuildAndDeploy
+    displayName: 'Build and deploy SOS Poulpette'
+    jobs:
+      - job: BuildFrontend
+        displayName: 'Build frontend'
+        steps:
+          - task: NodeTool@0
+            displayName: 'Use Node.js LTS'
+            inputs:
+              versionSpec: '22.x'
+
+          - script: |
+              npm ci
+              npm run build
+            displayName: 'Install and build frontend'
+            workingDirectory: 'frontend'
+
+          - task: AzureStaticWebApp@0
+            displayName: 'Deploy to Azure Static Web Apps'
+            inputs:
+              app_location: 'frontend'
+              output_location: 'dist'
+              skip_api_build: true
+              azure_static_web_apps_api_token: '$(deployment_token)'
+            env:
+              deployment_token: $(AZURE_STATIC_WEB_APPS_API_TOKEN)
+
+      # Alternative deploy step using the service connection + az cli instead of a deployment token,
+      # kept here for reference if AZURE_STATIC_WEB_APPS_API_TOKEN secret is not configured yet:
+      # - task: AzureCLI@2
+      #   displayName: 'Deploy via az staticwebapp'
+      #   inputs:
+      #     azureSubscription: '$(serviceConnection)'
+      #     scriptType: 'bash'
+      #     scriptLocation: 'inlineScript'
+      #     inlineScript: |
+      #       az staticwebapp environment set \
+      #         --name "$(staticWebAppName)" \
+      #         --resource-group "$(resourceGroup)" \
+      #         --environment-name default

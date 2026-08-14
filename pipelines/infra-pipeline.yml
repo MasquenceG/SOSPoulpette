@@ -1,0 +1,63 @@
+# Infra pipeline for SOS Poulpette
+# Deploys the Bicep template (infra/main.bicep) to Azure using the "rg-minisites" service connection.
+# Trigger manually or on changes to infra/**.
+
+trigger:
+  branches:
+    include:
+      - master
+  paths:
+    include:
+      - infra/**
+      - pipelines/infra-pipeline.yml
+
+pool:
+  vmImage: 'ubuntu-latest'
+
+variables:
+  serviceConnection: 'rg-minisites'
+  resourceGroup: 'rg-minisites'
+  location: 'francecentral'
+  bicepFile: '$(System.DefaultWorkingDirectory)/infra/main.bicep'
+  parametersFile: '$(System.DefaultWorkingDirectory)/infra/main.parameters.json'
+
+stages:
+  - stage: ValidateAndDeployInfra
+    displayName: 'Validate and deploy infrastructure'
+    jobs:
+      - job: DeployBicep
+        displayName: 'Deploy Bicep template'
+        steps:
+          - task: AzureCLI@2
+            displayName: 'Ensure resource group exists'
+            inputs:
+              azureSubscription: '$(serviceConnection)'
+              scriptType: 'bash'
+              scriptLocation: 'inlineScript'
+              inlineScript: |
+                az group create --name "$(resourceGroup)" --location "$(location)"
+
+          - task: AzureCLI@2
+            displayName: 'What-if (preview changes)'
+            inputs:
+              azureSubscription: '$(serviceConnection)'
+              scriptType: 'bash'
+              scriptLocation: 'inlineScript'
+              inlineScript: |
+                az deployment group what-if \
+                  --resource-group "$(resourceGroup)" \
+                  --template-file "$(bicepFile)" \
+                  --parameters "@$(parametersFile)"
+
+          - task: AzureCLI@2
+            displayName: 'Deploy Bicep template'
+            inputs:
+              azureSubscription: '$(serviceConnection)'
+              scriptType: 'bash'
+              scriptLocation: 'inlineScript'
+              inlineScript: |
+                az deployment group create \
+                  --resource-group "$(resourceGroup)" \
+                  --template-file "$(bicepFile)" \
+                  --parameters "@$(parametersFile)" \
+                  --name "sos-poulpette-infra-$(Build.BuildId)"
