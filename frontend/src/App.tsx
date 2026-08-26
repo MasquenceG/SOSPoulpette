@@ -1,21 +1,22 @@
+import { useState } from 'react'
 import { Navigate, Route, Routes } from 'react-router-dom'
 import HomePage from './pages/HomePage'
 import PoulpettePage from './pages/PoulpettePage'
 
-function isPageReload(): boolean {
+function wasLoadedDirectly(): boolean {
   const [entry] = performance.getEntriesByType('navigation') as PerformanceNavigationTiming[]
-  return entry?.type === 'reload'
+  return entry?.type === 'reload' || entry?.type === 'navigate'
 }
 
-const cameFromReload = isPageReload()
-
 function App() {
+  const [shouldRedirectToHome] = useState(() => wasLoadedDirectly() && window.location.pathname !== '/')
+
   return (
     <Routes>
       <Route path="/" element={<HomePage />} />
       <Route
         path="/poulpette"
-        element={cameFromReload ? <Navigate to="/" replace /> : <PoulpettePage />}
+        element={shouldRedirectToHome ? <Navigate to="/" replace /> : <PoulpettePage />}
       />
     </Routes>
   )
