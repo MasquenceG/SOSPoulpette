@@ -20,7 +20,7 @@ Pas de Node sur la machine : tout passe par Docker.
 
 ## Déploiement
 
-- **GitHub Pages** (repo `MasquenceG/SOSPoulpette`, public) : `.github/workflows/deploy-pages.yml` build `frontend/` à chaque push sur `master` avec `BASE_PATH=/SOSPoulpette/`, copie `index.html` en `404.html` pour les routes → https://masquenceg.github.io/SOSPoulpette/.
+- **GitHub Pages** (repo `MasquenceG/SOSPoulpette`, public) : `.github/workflows/deploy-pages.yml` build `frontend/` à chaque push sur `master`, copie `index.html` en `404.html` pour les routes → https://sos-poulpette.masquence.fr/.
 - **Azure** (historique) : Static Web App `swa-sos-poulpette` dans `rg-minisites`, via `pipelines/infra-pipeline.yml` et `pipelines/deploy-pipeline.yml` (Azure DevOps).
 - Règle de base : `vite.config.ts` lit `base` dans `BASE_PATH` (`/` par défaut). Jamais d'URL absolue en dur vers un fichier de `public/` : préfixer avec `import.meta.env.BASE_URL`.
 

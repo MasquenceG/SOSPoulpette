@@ -1,7 +1,7 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 
-// « / » en local, « /SOSPoulpette/ » sur GitHub Pages (BASE_PATH posé par le workflow).
+// Base « / » partout (local, Azure, sos-poulpette.masquence.fr). BASE_PATH permet de servir le site sous un sous-chemin si besoin.
 export default defineConfig({
   base: process.env.BASE_PATH ?? '/',
   plugins: [react()],

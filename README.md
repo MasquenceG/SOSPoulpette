@@ -37,7 +37,7 @@ npm run dev
 
 ## GitHub Pages
 
-En ligne sur **https://masquenceg.github.io/SOSPoulpette/**, publié par `.github/workflows/deploy-pages.yml` à chaque push sur `master` : build Vite (`frontend/`) avec `BASE_PATH=/SOSPoulpette/`, puis `index.html` copié en `404.html` pour les routes React Router. Le `BrowserRouter` prend `import.meta.env.BASE_URL` comme `basename`.
+En ligne sur **https://sos-poulpette.masquence.fr/**, publié par `.github/workflows/deploy-pages.yml` à chaque push sur `master` : build Vite (`frontend/`), puis `index.html` copié en `404.html` pour les routes React Router. Le `BrowserRouter` prend `import.meta.env.BASE_URL` comme `basename`.
 
 ## Infrastructure
 
