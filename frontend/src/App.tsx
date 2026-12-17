@@ -9,7 +9,7 @@ function wasLoadedDirectly(): boolean {
 }
 
 function App() {
-  const [shouldRedirectToHome] = useState(() => wasLoadedDirectly() && window.location.pathname !== '/')
+  const [shouldRedirectToHome] = useState(() => wasLoadedDirectly() && window.location.pathname !== import.meta.env.BASE_URL)
 
   return (
     <Routes>
